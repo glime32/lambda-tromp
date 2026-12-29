@@ -18,6 +18,8 @@ Le λ-calcul (Church, 1936) est un langage qui n'a *que* des fonctions à un arg
 
 ## Utilisation
 
+**Télécharger :** [dernière version](https://github.com/glime32/lambda-tromp/releases/latest), prêt à servir.
+
 ```sh
 python3 lambda.py                  # boucle interactive, prélude chargé
 python3 lambda.py exemples.lam     # exécuter un fichier

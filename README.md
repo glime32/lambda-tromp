@@ -18,6 +18,8 @@ The λ-calculus (Church, 1936) is a language that has *only* one-argument functi
 
 ## Usage
 
+**Download:** [latest release](https://github.com/glime32/lambda-tromp/releases/latest), ready to use.
+
 ```sh
 python3 lambda.py                  # interactive loop, prelude loaded
 python3 lambda.py exemples.lam     # run a file

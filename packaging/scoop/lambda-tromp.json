@@ -4,7 +4,7 @@
     "homepage": "https://github.com/glime32/lambda-tromp",
     "license": "MIT",
     "url": "https://github.com/glime32/lambda-tromp/releases/download/v1.1.0/lambda-tromp-1.1.0-windows-x86_64.zip",
-    "hash": "@WIN_SHA256@",
+    "hash": "4dff677c25b10d4c7a7fd09625c72dc6eed2e276f17e0d3de1ffb2782b31fd85",
     "bin": "lambda-tromp.exe",
     "checkver": "github",
     "autoupdate": {

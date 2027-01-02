@@ -36,4 +36,28 @@ with zipfile.ZipFile(out, "w") as z:
         with open(os.path.join(src, f), "rb") as h:
             z.writestr(i, h.read())
 PY
+# Optional AppImage: PYAPPIMAGE=python-appimage file, APPIMAGE=folder with mksquashfs and runtime-x86_64.
+# It needs the icon packaging/appimage/lambda-tromp.png.
+if [ -n "${PYAPPIMAGE:-}" ] && [ -f packaging/appimage/lambda-tromp.png ]; then
+    mkdir dist/app
+    cp "$PYAPPIMAGE" dist/app.python
+    chmod +x dist/app.python
+    (cd dist/app && ../app.python --appimage-extract >/dev/null)
+    app=dist/app/squashfs-root
+    site=$(echo "$app"/opt/python*/lib/python3.*/site-packages)
+    mkdir "$site/lambda_tromp"
+    cp lambda_tromp/*.py lambda_tromp/prelude.lam "$site/lambda_tromp/"
+    rm -f "$app"/AppRun "$app"/*.desktop "$app"/*.png "$app"/.DirIcon
+    python=$(cd "$app" && echo opt/python*/bin/python3.??)
+    printf '#!/bin/sh\nhere=$(dirname "$(readlink -f "$0")")\nexec "$here/%s" -I -B -m lambda_tromp "$@"\n' "$python" > "$app/AppRun"
+    chmod +x "$app/AppRun"
+    cp packaging/appimage/lambda-tromp.png "$app/"
+    ln -s lambda-tromp.png "$app/.DirIcon"
+    printf '[Desktop Entry]\nType=Application\nName=lambda-tromp\nExec=lambda-tromp\nIcon=lambda-tromp\nCategories=Education;\nTerminal=true\n' > "$app/lambda-tromp.desktop"
+    "$APPIMAGE/mksquashfs" "$app" dist/app.squashfs -root-owned -noappend -comp zstd -no-progress > /dev/null
+    cat "$APPIMAGE/runtime-x86_64" dist/app.squashfs > dist/lambda-tromp-$v-x86_64.AppImage
+    chmod +x dist/lambda-tromp-$v-x86_64.AppImage
+    rm -rf dist/app dist/app.python dist/app.squashfs
+fi
+
 rm -rf build lambda_tromp.egg-info dist/src dist/win

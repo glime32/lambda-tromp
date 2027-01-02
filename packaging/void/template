@@ -10,7 +10,7 @@ maintainer="glime32 <205535516+glime32@users.noreply.github.com>"
 license="MIT"
 homepage="https://github.com/glime32/lambda-tromp"
 distfiles="${homepage}/releases/download/v${version}/${pkgname}-${version}.tar.gz"
-checksum=@SHA256@
+checksum=81f078f79f163cecb2c1f82bd2151e892e2c6872582cabdc2d1a69b4f7d7c887
 
 do_check() {
 	python3 tests.py

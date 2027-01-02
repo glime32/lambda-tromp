@@ -7,7 +7,7 @@ python3Packages.buildPythonApplication rec {
 
   src = fetchurl {
     url = "https://github.com/glime32/lambda-tromp/releases/download/v${version}/lambda-tromp-${version}.tar.gz";
-    sha256 = "@SHA256@";
+    sha256 = "81f078f79f163cecb2c1f82bd2151e892e2c6872582cabdc2d1a69b4f7d7c887";
   };
 
   build-system = [ python3Packages.setuptools ];

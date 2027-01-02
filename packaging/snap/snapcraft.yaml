@@ -1,0 +1,22 @@
+name: lambda-tromp
+base: core24
+version: "1.1.0"
+summary: Lambda calculus interpreter that draws Tromp diagrams
+description: |
+  A pure lambda calculus interpreter: Church numerals, step by step reduction,
+  and Tromp diagrams saved as SVG files.
+grade: stable
+confinement: strict
+license: MIT
+source-code: https://github.com/glime32/lambda-tromp
+
+apps:
+  lambda-tromp:
+    command: bin/lambda-tromp
+    plugs: [home, removable-media]
+
+parts:
+  lambda-tromp:
+    plugin: python
+    source: https://github.com/glime32/lambda-tromp.git
+    source-tag: v1.1.0

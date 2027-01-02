@@ -1,0 +1,13 @@
+{
+    "version": "1.1.0",
+    "description": "Lambda calculus interpreter that draws its terms as Tromp diagrams",
+    "homepage": "https://github.com/glime32/lambda-tromp",
+    "license": "MIT",
+    "url": "https://github.com/glime32/lambda-tromp/releases/download/v1.1.0/lambda-tromp-1.1.0-windows-x86_64.zip",
+    "hash": "@WIN_SHA256@",
+    "bin": "lambda-tromp.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/glime32/lambda-tromp/releases/download/v$version/lambda-tromp-$version-windows-x86_64.zip"
+    }
+}

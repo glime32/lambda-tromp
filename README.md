@@ -20,10 +20,13 @@ The λ-calculus (Church, 1936) is a language that has *only* one-argument functi
 
 **Download:** [latest release](https://github.com/glime32/lambda-tromp/releases/latest), ready to use.
 
+- **Windows** (64-bit): unzip `lambda-tromp-…-windows-x86_64.zip`, run `lambda-tromp.exe` in a terminal. Python is included.
+- **Linux, macOS**: `pipx install https://github.com/glime32/lambda-tromp/releases/download/v1.1.0/lambda_tromp-1.1.0-py3-none-any.whl`, or unpack the `.tar.gz` and use `python3 lambda.py`.
+
 ```sh
-python3 lambda.py                  # interactive loop, prelude loaded
-python3 lambda.py exemples.lam     # run a file
-python3 lambda.py -e "FACT 4"      # one expression
+lambda-tromp                       # interactive loop, prelude loaded
+lambda-tromp exemples.lam          # run a file
+lambda-tromp -e "FACT 4"           # one expression
 python3 tests.py                   # 20 checks
 ```
 
@@ -45,7 +48,7 @@ The interpreter talks French (`réductions β` = β-reductions, `:dessin` = draw
 λ> :film plus.svg PLUS 1 2
 ```
 
-Write `λx y. body` or `\x y. body`, application is juxtaposition (`f a b`), numbers are Church numerals, and `NAME = term` defines a shortcut. The [prelude](prelude.lam) provides booleans, numbers, pairs, lists, `Y`, `FACT`, `FIB`...
+Write `λx y. body` or `\x y. body`, application is juxtaposition (`f a b`), numbers are Church numerals, and `NAME = term` defines a shortcut. The [prelude](lambda_tromp/prelude.lam) provides booleans, numbers, pairs, lists, `Y`, `FACT`, `FIB`...
 
 When the result is a number, a boolean or a known definition, it is recognised: `λn. PLUS 1 n` is shown as `SUCC`, because its normal form is exactly that of `SUCC`.
 

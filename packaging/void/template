@@ -1,0 +1,21 @@
+# Template file for 'lambda-tromp'
+pkgname=lambda-tromp
+version=1.1.0
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel"
+depends="python3"
+short_desc="Lambda calculus interpreter that draws its terms as Tromp diagrams"
+maintainer="glime32 <205535516+glime32@users.noreply.github.com>"
+license="MIT"
+homepage="https://github.com/glime32/lambda-tromp"
+distfiles="${homepage}/releases/download/v${version}/${pkgname}-${version}.tar.gz"
+checksum=@SHA256@
+
+do_check() {
+	python3 tests.py
+}
+
+post_install() {
+	vlicense LICENSE
+}

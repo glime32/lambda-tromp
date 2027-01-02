@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>lambda-tromp</id>
+    <version>1.1.0</version>
+    <title>lambda-tromp</title>
+    <authors>glime32</authors>
+    <owners>glime32</owners>
+    <projectUrl>https://github.com/glime32/lambda-tromp</projectUrl>
+    <projectSourceUrl>https://github.com/glime32/lambda-tromp</projectSourceUrl>
+    <licenseUrl>https://github.com/glime32/lambda-tromp/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Lambda calculus interpreter that draws its terms as Tromp diagrams</summary>
+    <description>A pure lambda calculus interpreter: Church numerals, step by step reduction, and Tromp diagrams saved as SVG files.</description>
+    <tags>lambda-calculus interpreter cli</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

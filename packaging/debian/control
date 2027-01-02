@@ -1,0 +1,15 @@
+Source: lambda-tromp
+Section: interpreters
+Priority: optional
+Maintainer: glime32 <205535516+glime32@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), dh-python, pybuild-plugin-pyproject, python3-all, python3-setuptools
+Standards-Version: 4.7.0
+Homepage: https://github.com/glime32/lambda-tromp
+Rules-Requires-Root: no
+
+Package: lambda-tromp
+Architecture: all
+Depends: ${python3:Depends}, ${misc:Depends}
+Description: lambda calculus interpreter that draws Tromp diagrams
+ A pure lambda calculus interpreter: Church numerals, step by step reduction,
+ and Tromp diagrams saved as SVG files.

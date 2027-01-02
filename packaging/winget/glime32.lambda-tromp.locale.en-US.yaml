@@ -1,0 +1,14 @@
+PackageIdentifier: glime32.lambda-tromp
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: glime32
+PackageName: lambda-tromp
+PackageUrl: https://github.com/glime32/lambda-tromp
+License: MIT
+LicenseUrl: https://github.com/glime32/lambda-tromp/blob/main/LICENSE
+ShortDescription: Lambda calculus interpreter that draws its terms as Tromp diagrams
+Tags:
+  - lambda-calculus
+  - interpreter
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

@@ -20,10 +20,13 @@ Le λ-calcul (Church, 1936) est un langage qui n'a *que* des fonctions à un arg
 
 **Télécharger :** [dernière version](https://github.com/glime32/lambda-tromp/releases/latest), prêt à servir.
 
+- **Windows** (64 bits) : décompresser `lambda-tromp-…-windows-x86_64.zip`, lancer `lambda-tromp.exe` dans un terminal. Python est compris.
+- **Linux, macOS** : `pipx install https://github.com/glime32/lambda-tromp/releases/download/v1.1.0/lambda_tromp-1.1.0-py3-none-any.whl`, ou décompresser le `.tar.gz` et utiliser `python3 lambda.py`.
+
 ```sh
-python3 lambda.py                  # boucle interactive, prélude chargé
-python3 lambda.py exemples.lam     # exécuter un fichier
-python3 lambda.py -e "FACT 4"      # une expression
+lambda-tromp                       # boucle interactive, prélude chargé
+lambda-tromp exemples.lam          # exécuter un fichier
+lambda-tromp -e "FACT 4"           # une expression
 python3 tests.py                   # 20 vérifications
 ```
 
@@ -43,7 +46,7 @@ python3 tests.py                   # 20 vérifications
 λ> :film plus.svg PLUS 1 2
 ```
 
-On écrit `λx y. corps` ou `\x y. corps`, l'application se fait par juxtaposition (`f a b`), les nombres sont des entiers de Church, et `NOM = terme` définit un raccourci. Le [prélude](prelude.lam) fournit booléens, entiers, paires, listes, `Y`, `FACT`, `FIB`...
+On écrit `λx y. corps` ou `\x y. corps`, l'application se fait par juxtaposition (`f a b`), les nombres sont des entiers de Church, et `NOM = terme` définit un raccourci. Le [prélude](lambda_tromp/prelude.lam) fournit booléens, entiers, paires, listes, `Y`, `FACT`, `FIB`...
 
 Quand le résultat est un entier, un booléen ou une définition connue, il est reconnu : `λn. PLUS 1 n` est affiché comme `SUCC`, parce que sa forme normale est exactement celle de `SUCC`.
 

@@ -1,0 +1,14 @@
+PackageIdentifier: glime32.lambda-tromp
+PackageVersion: 1.1.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: lambda-tromp.exe
+    PortableCommandAlias: lambda-tromp
+ArchiveBinariesDependOnPath: true
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/glime32/lambda-tromp/releases/download/v1.1.0/lambda-tromp-1.1.0-windows-x86_64.zip
+    InstallerSha256: "@WIN_SHA256@"
+ManifestType: installer
+ManifestVersion: 1.10.0

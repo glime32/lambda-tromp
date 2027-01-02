@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Vérifie les calculs, et que les deux moteurs (pas à pas et NbE) trouvent la même forme normale."""
-import importlib.util
 import os
 
-ici = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("lam", os.path.join(ici, "lambda.py"))
-L = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(L)
+import lambda_tromp as L
 
+L.prepare_console()
 s = L.Session()
-s.charge(os.path.join(ici, "prelude.lam"))
+s.charge(os.path.join(os.path.dirname(L.__file__), "prelude.lam"))
 cas = {"PLUS 2 3": 5, "FOIS 3 4": 12, "PUISS 2 5": 32, "PUISS 3 2": 9, "PRED 0": 0, "PRED 7": 6,
        "MOINS 9 4": 5, "MOINS 2 5": 0, "FACT 0": 1, "FACT 4": 24, "FIB 7": 13, "SOMME_JUSQUA 10": 55,
        "SOMME (CARTE (FOIS 3) (CONS 1 (CONS 2 NIL)))": 9, "LONGUEUR NIL": 0, "SECOND (PAIRE 1 2)": 2,
